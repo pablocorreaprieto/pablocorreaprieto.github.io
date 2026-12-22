@@ -44,6 +44,7 @@ node tools/figures/render.mjs tools/figures/svg/*.svg
 ## Existing images
 
 - `pablo-correa-prieto-ia-enseignant-titre-*.jpg`: rendered from `title-card/cards/ia-enseignant-titre-*.json`.
+- The research page's two images per language (`schema-etude` / `study-design` / `diseno-estudio` and `recherche-alignement-per` / `research-curriculum-alignment` / `investigacion-alineacion-per`): rendered by `figures/research-cards.mjs`.
 - `pablo-correa-prieto-ia-enseignant-deplacements-*.jpg`: no source file (made before this folder existed); the credit line was added on top of the original JPG.
 - `pablo-correa-prieto-{correction,items-trois-questions,effort,preparer-verifier}-titre-*.jpg`: rendered from the matching files in `title-card/cards/`.
 - `pablo-correa-prieto-formations-titre-*.jpg`: the cover of the formations page, rendered from `title-card/cards/formations-titre-*.json` (`bg: soft`, so it reads as a page rather than an article).
