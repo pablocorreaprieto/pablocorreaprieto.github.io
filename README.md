@@ -10,7 +10,7 @@ French is the default language at the root; English lives in `/en/`, Spanish in 
 |---|---|---|---|
 | Home / CV | `index.html` | `en/index.html` | `es/index.html` |
 | Research project | `recherche.html` | `en/research.html` | `es/investigacion.html` |
-| Training offer (AI for schools) | `formations.html` | `en/training.html` | `es/formaciones.html` |
+| Training and talks (schools and parents’ associations) | `formations.html` | `en/training.html` | `es/formaciones.html` |
 | Private tutoring | `cours-particuliers.html` | `en/tutoring.html` | `es/clases-particulares.html` |
 | Translation and language editing | `traduction.html` | `en/translation.html` | `es/traduccion.html` |
 | Reference: what the Swiss texts require | `ia-ecole-romandie.html` | `en/ai-schools-french-speaking-switzerland.html` | `es/ia-escuela-suiza-romanda.html` |
@@ -54,6 +54,14 @@ When you change a page:
 1. Make the same change in all three languages.
 2. Update the “Mis à jour / Updated / Actualizado” line in the footer if the month changed.
 3. **Update `<lastmod>` in `sitemap.xml`** for every URL you changed (format `YYYY-MM-DD`). Search engines use it to decide what to re-crawl, so leaving old dates in place slows down indexing of your edits.
+
+When you change the training pages (`formations.html`, `en/training.html`, `es/formaciones.html`):
+
+1. Keep the anchors. The two entries at the top and the three-format strip link to them, and so may outside links: `#ecoles` / `#schools` / `#centros`, `#parents` (same in the three languages), `#format-a`, `#format-b`, `#format-c` (`#formato-…` in Spanish), `#contact` (`#contacto` in Spanish).
+2. The visible FAQ and the `FAQPage` block in the JSON-LD carry the same questions and answers, word for word. Change both together.
+3. Each “Imprimer ce descriptif / Print this outline / Imprimir este descriptivo” button prints one section (`data-print="<section id>"`, handled by the script at the end of the page and the `html.print-one` rules in the print CSS). After changing a section, check its print preview: one A4 page for the parents’ talk, two for the three school formats.
+4. These pages present the author by his qualifications (CDIP recognition, master’s in progress). They name no current post, school or employer, and neither do the tutoring and translation pages.
+5. Durations, programmes, handouts and prices come from Pablo’s current offer. Show a price only when he has approved showing it.
 
 When you add a page, also:
 
