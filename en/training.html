@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Generative AI training for school in-service days — Vaud</title>
-<meta name="description" content="A staff meeting session, an in-service day workshop or a term-long track towards an AI charter, for teaching teams and school leadership in the canton of Vaud.">
+<meta name="description" content="Generative AI training for teaching teams and a talk for parents’ associations, in the canton of Vaud and French-speaking Switzerland.">
 <meta name="author" content="Pablo Correa Prieto">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://pablocorreaprieto.ch/en/training">
@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="x-default" href="https://pablocorreaprieto.ch/formations">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Generative AI training for school in-service days — Vaud">
-<meta property="og:description" content="A staff meeting session, an in-service day workshop or a term-long track towards an AI charter, for teaching teams and school leadership in the canton of Vaud.">
+<meta property="og:description" content="Generative AI training for teaching teams and a talk for parents’ associations, in the canton of Vaud and French-speaking Switzerland.">
 <meta property="og:url" content="https://pablocorreaprieto.ch/en/training">
 <meta property="og:site_name" content="Pablo Correa Prieto">
 <meta property="og:locale" content="en_GB">
@@ -23,7 +23,7 @@
 <meta property="og:image" content="https://pablocorreaprieto.ch/pablo-correa-prieto-formations-titre-en.jpg">
 <meta property="og:image:width" content="1800">
 <meta property="og:image:height" content="945">
-<meta property="og:image:alt" content="AI training for your team — professional development for schools in the canton of Vaud, by Pablo Correa Prieto">
+<meta property="og:image:alt" content="Training and talks on generative AI, for schools and parents’ associations, by Pablo Correa Prieto">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/atom+xml" href="/en/feed.xml" title="Articles — Pablo Correa Prieto">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -59,7 +59,8 @@
   body{background:var(--ground); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.6; margin:0; padding-inline:24px}
   a{color:var(--accent); text-decoration:none; border-bottom:1px solid color-mix(in srgb, var(--accent) 35%, transparent)}
   a:hover{border-bottom-color:var(--accent)}
-  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+  [id]{scroll-margin-top:20px}
 
   .topbar{flex-wrap:wrap}
   nav.site{display:flex; flex-wrap:wrap; align-items:center; gap:2px 18px; font-size:.8125rem; margin-inline-end:auto}
@@ -75,8 +76,9 @@
       display:inline-block; min-height:24px; line-height:1.55; padding-block:2px
     }
     /* every other link: grow the hit area with padding only, so links inside
-       flowing text still wrap normally */
-    a:not(.skip):not(.tb a){ padding-block:4px }
+       flowing text still wrap normally. Blocks that set their own padding
+       (the two doors, the buttons) are left alone. */
+    a:not(.skip):not(.tb a):not(.doors a):not(.btn){ padding-block:4px }
     .brand{ display:inline-block; min-height:24px; padding-block:3px }
   }
   @media print{ nav.site{display:none} }
@@ -95,16 +97,45 @@
   h1{font-family:var(--serif); font-weight:500; font-size:clamp(2rem, 1.35rem + 2.6vw, 2.75rem); line-height:1.12; letter-spacing:-0.01em; margin:0; text-wrap:balance}
   .subtitle{font-family:var(--serif); font-size:1.25rem; line-height:1.45; color:var(--muted); margin:14px 0 0; text-wrap:pretty}
 
+  .byline{display:flex; align-items:center; gap:12px; margin:24px 0 0; font-size:.875rem; line-height:1.45; color:var(--muted)}
+  .byline img{flex:none; width:44px; height:44px; border-radius:50%; object-fit:cover; background:var(--accent-soft)}
+  .byline b{display:block; font-weight:500; color:var(--ink)}
+
+  .doors{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:34px 0 0}
+  .doors a{display:flex; flex-direction:column; padding:18px 20px 20px; border:1px solid var(--rule); border-radius:4px; line-height:1.4}
+  .doors a:hover{border-color:var(--accent)}
+  .doors .who{display:block; font-size:.6875rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin-bottom:8px}
+  .doors b{display:block; font-family:var(--serif); font-weight:500; font-size:1.25rem; line-height:1.3; color:var(--ink); text-wrap:balance}
+  .doors .d{display:block; font-size:.875rem; color:var(--muted); margin-top:6px}
+  .doors .go{display:block; font-size:.8125rem; font-weight:500; margin-top:auto; padding-top:12px}
+
+  ul.keys{list-style:none; margin:28px 0 0; padding:20px 0 0; border-top:1px solid var(--rule); display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px 22px; font-size:.8125rem; line-height:1.45; color:var(--muted)}
+  ul.keys b{display:block; font-size:.875rem; font-weight:600; color:var(--ink); margin-bottom:2px}
+
   figure{margin:36px 0}
   figure img{display:block; width:100%; height:auto; border-radius:4px; border:1px solid var(--rule)}
   figcaption{font-family:var(--sans); font-size:.8125rem; line-height:1.5; color:var(--muted); margin-top:8px}
-  figure.poster{max-width:440px; margin:20px 0 0}
+  .share{display:grid; grid-template-columns:minmax(0,1.9fr) minmax(0,1fr); gap:22px; align-items:start; margin-top:20px}
+  .share figure{margin:0}
 
   .sec{margin-top:44px}
   .sec h2{font-size:.75rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin:0 0 18px; padding-bottom:10px; border-bottom:1px solid var(--rule)}
   .sec p{margin:0 0 12px; max-width:64ch}
   .sec p:last-child{margin-bottom:0}
   .sec .lead{font-family:var(--serif); font-size:1.1875rem; line-height:1.6}
+
+  .aud{margin-top:64px; padding-top:28px; border-top:2px solid var(--ink)}
+  .aud .kicker{margin-bottom:10px}
+  .aud > h2{font-family:var(--serif); font-weight:500; font-size:clamp(1.5rem, 1.2rem + 1.2vw, 1.875rem); line-height:1.2; letter-spacing:-0.005em; text-transform:none; color:var(--ink); margin:0 0 20px; padding:0; border:0; text-wrap:balance}
+
+  ol.glance{list-style:none; margin:28px 0 22px; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 26px}
+  ol.glance li{border-top:1px solid var(--rule); padding-top:14px}
+  ol.glance a{display:block; border:0; color:inherit}
+  ol.glance .n{display:block; font-family:var(--serif); font-size:1.625rem; line-height:1.15; color:var(--mark)}
+  ol.glance b{display:block; font-family:var(--serif); font-weight:500; font-size:1.0625rem; line-height:1.3; color:var(--ink); margin-top:6px}
+  ol.glance .d{display:block; font-size:.875rem; line-height:1.45; color:var(--muted); margin-top:4px}
+  ol.glance a:hover b{text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px}
+  ol.glance + p{font-size:.9375rem; color:var(--muted); margin-bottom:26px}
 
   .fmt{padding:24px 26px; border:1px solid var(--rule); border-radius:4px; margin:0 0 18px}
   .fmt:last-child{margin-bottom:0}
@@ -115,7 +146,31 @@
   .fmt .sub-h{font-size:.6875rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:14px 0 6px}
   .fmt ul{margin:0; padding-left:18px; font-size:.9375rem; color:var(--muted)}
   .fmt ul li{margin:3px 0}
+  .fmt .note{font-size:.875rem; color:var(--muted); margin:14px 0 0}
   .fmt.premium{background:var(--accent-soft); border-color:transparent}
+  .fmt .cols{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:0 30px}
+
+  .fmt ol.prog{list-style:none; margin:0; padding:0; counter-reset:g; display:grid; gap:12px; font-size:.9375rem}
+  .fmt ol.prog li{counter-increment:g; display:grid; grid-template-columns:22px 1fr; column-gap:10px; align-items:baseline}
+  .fmt ol.prog li::before{content:counter(g); font-family:var(--serif); font-size:1.125rem; line-height:1; color:var(--mark)}
+  .fmt ol.prog b{font-weight:600}
+  .fmt ol.prog .min{color:var(--muted); font-size:.875rem; white-space:nowrap}
+  .fmt ol.prog .t{display:block; color:var(--muted)}
+
+  dl.cond{display:grid; grid-template-columns:max-content 1fr; gap:8px 20px; margin:16px 0 0; padding:16px 0 0; border-top:1px solid var(--rule); font-size:.9375rem}
+  dl.cond dt{color:var(--muted)}
+  dl.cond dd{margin:0}
+
+  .actions{display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 0}
+  .btn{display:inline-flex; align-items:center; justify-content:center; min-height:42px; font:500 .875rem/1.2 var(--sans); padding:10px 18px; border-radius:4px; border:1px solid var(--accent); background:var(--accent); color:var(--ground); cursor:pointer; text-align:center}
+  .btn:hover{background:color-mix(in srgb, var(--accent) 86%, var(--ink)); border-color:color-mix(in srgb, var(--accent) 86%, var(--ink))}
+  .btn.ghost{background:transparent; color:var(--accent); border-color:color-mix(in srgb, var(--accent) 45%, transparent)}
+  .btn.ghost:hover{background:transparent; border-color:var(--accent)}
+
+  ol.steps{list-style:none; margin:0; padding:0; counter-reset:s; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px}
+  ol.steps li{counter-increment:s; font-size:.875rem; line-height:1.5; color:var(--muted)}
+  ol.steps li::before{content:counter(s); display:block; font-family:var(--serif); font-size:1.375rem; line-height:1; color:var(--mark); margin-bottom:8px}
+  ol.steps b{display:block; font-size:.9375rem; font-weight:600; color:var(--ink); margin-bottom:3px}
 
   ol.pillars{list-style:none; margin:0; padding:0; display:grid; gap:16px; counter-reset:p}
   ol.pillars li{counter-increment:p; display:grid; grid-template-columns:28px 1fr; gap:6px 10px; align-items:baseline}
@@ -152,6 +207,21 @@
   .about .label{grid-column:2}
   .about p, .about ul{grid-column:2}
   .about .shot{grid-column:1; grid-row:1 / span 3; display:block; width:96px; height:auto; aspect-ratio:4 / 5; object-fit:cover; border-radius:4px; background:var(--accent-soft)}
+  .also{font-size:.875rem; color:var(--muted); margin:16px 0 0}
+  .print-id{display:none}
+  @media (max-width:640px){
+    .doors{grid-template-columns:1fr}
+    ul.keys{grid-template-columns:repeat(2,minmax(0,1fr))}
+    ol.glance{grid-template-columns:1fr; gap:0; margin-bottom:24px}
+    ol.glance li{padding:12px 0 2px}
+    ol.glance a{display:grid; grid-template-columns:104px 1fr; column-gap:14px}
+    ol.glance .n{grid-row:1 / span 2; font-size:1.375rem; line-height:1.25}
+    ol.glance b{margin-top:0}
+    .fmt .cols{grid-template-columns:1fr}
+    ol.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .share{grid-template-columns:1fr}
+    .share .poster{max-width:300px}
+  }
   @media (max-width:520px){
     .about{grid-template-columns:1fr}
     .about .shot{grid-column:1; grid-row:auto; margin-bottom:14px}
@@ -164,41 +234,76 @@
     .topbar{padding-top:20px}
     .brand{font-size:1.1875rem}
     .doc{padding-block:36px 48px}
+    .aud{margin-top:52px}
     .fmt{padding:18px}
     .cta{padding:20px}
-    .cta dl{grid-template-columns:1fr; gap:0}
-    .cta dd{margin-bottom:8px}
+    .cta dl, dl.cond{grid-template-columns:1fr; gap:0}
+    .cta dd, dl.cond dd{margin-bottom:8px}
+    .actions .btn{flex:1 1 100%}
   }
   @media print{
-    :root{--ground:#fff; --ink:#000; --muted:#444; --faint:#666; --rule:#ccc; --accent:#1f3d5c; --accent-soft:#f1f3f6}
-    body{padding:0}
-    .topbar, .crumbs, footer{display:none}
+    :root{--ground:#fff; --ink:#000; --muted:#444; --faint:#666; --rule:#ccc; --accent:#1f3d5c; --accent-soft:#f1f3f6; --mark:#8a3520}
+    body{padding:0; font-size:10pt; line-height:1.45}
+    .topbar, .crumbs, footer, .doors, .actions, .byline, .also{display:none}
+    .doc{max-width:none; padding:0}
     a{border:0; color:inherit}
-    .fmt, .cta{break-inside:avoid}
+    h1{font-size:22pt}
+    .subtitle{font-size:12pt}
+    .print-id{display:block; font-size:9pt; line-height:1.5; color:var(--muted); margin:0 0 14pt; padding-bottom:8pt; border-bottom:1px solid var(--rule)}
+    .print-id b{color:var(--ink); font-weight:600}
+    .fmt, .cta, .data, ol.steps li, dl.faq dd{break-inside:avoid}
+    .aud{margin-top:22pt; padding-top:12pt}
+    .aud > h2{font-size:17pt; margin-bottom:10pt}
+    .sec{margin-top:20pt}
+    .sec .lead{font-size:11pt; line-height:1.5}
+    .fmt{padding:12pt 14pt; margin-bottom:9pt}
+    .fmt h3{font-size:13pt}
+    ol.glance{margin:14pt 0}
+    /* one descriptif alone, when a "print this descriptif" button was used */
+    html.print-one body{font-size:9pt; line-height:1.4}
+    html.print-one .doc > *{display:none}
+    html.print-one .doc > .print-id{display:block; margin-bottom:10pt}
+    html.print-one .doc > ul.keys{display:grid; margin-top:0; padding-top:0; border-top:0; font-size:8pt; gap:8pt 16pt}
+    html.print-one .doc > ul.keys b{font-size:8.5pt}
+    html.print-one .doc > .print-target{display:block; margin-top:12pt; padding-top:10pt; border-top-width:1px}
+    html.print-one .print-target .lead{font-size:9.5pt; line-height:1.42}
+    html.print-one .print-target > h2{margin-bottom:6pt}
+    html.print-one .print-target > p{margin-bottom:5pt}
+    html.print-one .print-target ol.glance{margin:8pt 0}
+    html.print-one .print-target ol.glance .n{font-size:15pt}
+    html.print-one .print-target .fmt{padding:8pt 12pt; margin-bottom:6pt}
+    html.print-one .print-target .fmt p{margin-bottom:6pt}
+    html.print-one .print-target .fmt .sub-h{margin:8pt 0 3pt}
+    html.print-one .print-target .fmt ul li{margin:1pt 0}
+    html.print-one .print-target .fmt ol.prog{gap:6pt}
+    html.print-one .print-target dl.cond{margin-top:10pt; padding-top:9pt; gap:4pt 16pt}
+    html.print-one .print-target.solo > .kicker, html.print-one .print-target.solo > h2{display:none}
+    html.print-one .print-target.solo .fmt{border:0; padding:0; break-inside:auto}
+    html.print-one .print-target.solo .fmt h3{font-size:16pt; margin-bottom:3pt}
   }
 </style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://pablocorreaprieto.ch/#website",
-      "url": "https://pablocorreaprieto.ch/",
-      "name": "Pablo Correa Prieto",
-      "inLanguage": "en",
-      "publisher": {
-        "@id": "https://pablocorreaprieto.ch/#person"
-      }
-    },
+  {
+   "@type": "WebSite",
+   "@id": "https://pablocorreaprieto.ch/#website",
+   "url": "https://pablocorreaprieto.ch/",
+   "name": "Pablo Correa Prieto",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://pablocorreaprieto.ch/#person"
+   }
+  },
   {
    "@type": "WebPage",
    "@id": "https://pablocorreaprieto.ch/en/training#page",
    "url": "https://pablocorreaprieto.ch/en/training",
    "name": "Generative AI training for school in-service days — Vaud",
-   "description": "A staff meeting session, an in-service day workshop or a term-long track towards an AI charter, for teaching teams and school leadership in the canton of Vaud.",
+   "description": "Generative AI training for teaching teams and a talk for parents’ associations, in the canton of Vaud and French-speaking Switzerland.",
    "inLanguage": "en",
-   "dateModified": "2026-11-21",
+   "dateModified": "2026-12-24",
    "author": {
     "@id": "https://pablocorreaprieto.ch/#person"
    },
@@ -212,7 +317,7 @@
     "url": "https://pablocorreaprieto.ch/pablo-correa-prieto-formations-titre-en.jpg",
     "width": 1800,
     "height": 945,
-    "caption": "AI training for your team — professional development for schools in the canton of Vaud, by Pablo Correa Prieto",
+    "caption": "Training and talks on generative AI, for schools and parents’ associations, by Pablo Correa Prieto",
     "creator": {
      "@id": "https://pablocorreaprieto.ch/#person"
     },
@@ -242,9 +347,9 @@
   {
    "@type": "Service",
    "@id": "https://pablocorreaprieto.ch/en/training#service",
-   "name": "Professional development on generative AI for teaching teams",
+   "name": "Training and talks on generative AI",
    "serviceType": "Teacher professional development — generative artificial intelligence",
-   "description": "Professional development on generative AI in schools, for school leadership teams and teaching staff in the canton of Vaud and French-speaking Switzerland. Three formats: a 90-minute talk and workshop, a half-day hands-on workshop, and a three-session course producing a school-wide AI use policy.",
+   "description": "Training and talks on generative AI in schools, for school leadership teams, teaching staff and parents’ associations in the canton of Vaud and French-speaking Switzerland. Three formats for schools (a 90-minute talk and workshop, a half-day hands-on workshop, a three-session course producing a draft AI use policy) and a talk for parents.",
    "url": "https://pablocorreaprieto.ch/en/training",
    "inLanguage": "en",
    "provider": {
@@ -262,7 +367,7 @@
    ],
    "audience": {
     "@type": "Audience",
-    "audienceType": "School leadership teams, teaching staff, private schools, parent associations"
+    "audienceType": "School leadership teams, teaching staff, private schools, parents’ associations"
    },
    "about": [
     "Artificial intelligence in education",
@@ -279,7 +384,7 @@
      {
       "@type": "Offer",
       "name": "Talk and workshop (90 minutes)",
-      "description": "A shared factual basis on generative AI, the Swiss institutional framework and classroom-ready uses. Designed for a staff meeting or the opening of a professional development day.",
+      "description": "A shared factual basis on generative AI, the official framework and classroom-ready uses. Designed for a staff meeting or the opening of a professional development day.",
       "itemOffered": {
        "@type": "Service",
        "name": "Talk and workshop on AI in the classroom",
@@ -291,10 +396,10 @@
      {
       "@type": "Offer",
       "name": "Hands-on workshop (half day)",
-      "description": "Groups by cycle. Each teacher reworks one of their own lesson sequences or assessments for a context where students have access to AI.",
+      "description": "Groups by cycle. Two demonstrations, the official framework, then two workshops to prepare, differentiate and assess. Each teacher leaves with a reworked lesson sequence or assessment.",
       "itemOffered": {
        "@type": "Service",
-       "name": "Hands-on workshop on AI and assessment",
+       "name": "Hands-on AI workshop: prepare, differentiate, assess",
        "provider": {
         "@id": "https://pablocorreaprieto.ch/#person"
        }
@@ -303,7 +408,7 @@
      {
       "@type": "Offer",
       "name": "Three-session course (one term)",
-      "description": "Three 90-minute sessions with classroom micro-experiments in between, producing a draft AI use policy for the school.",
+      "description": "Three 90-minute sessions with classroom experiments in between, producing a draft AI use policy for the school.",
       "itemOffered": {
        "@type": "Service",
        "name": "AI course and school use policy",
@@ -315,7 +420,7 @@
      {
       "@type": "Offer",
       "name": "Talk for parents (75 to 90 minutes)",
-      "description": "Talk “AI and our children: what the school says” for parents’ associations and school councils: what AI tools do with real homework and what Vaud schools allow.",
+      "description": "Talk “AI and our children: what the school says” for parents’ associations, school councils and committees. Demonstrations on primary-school homework, the recommendations of the French-speaking cantons and pointers for home.",
       "itemOffered": {
        "@type": "Service",
        "name": "Talk for parents on AI",
@@ -345,18 +450,10 @@
     },
     {
      "@type": "Question",
-     "name": "What about our students’ data?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "It is the first point covered in every format. The baseline rule is that no personal student data goes into a consumer tool. I work only with anonymised or fictional examples, and every participant gets a written do-and-don’t sheet."
-     }
-    },
-    {
-     "@type": "Question",
      "name": "Our teachers are deeply divided about AI. Is that a problem?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No, and the research documents it. The format is designed for divided teams: nobody is converted, the session establishes facts, a framework and professional choices. Scepticism is treated as a legitimate finding, not as resistance to be corrected."
+      "text": "No, and the research documents it. The format is designed for divided teams. Nobody is converted, the session establishes facts, a framework and professional choices."
      }
     },
     {
@@ -369,10 +466,26 @@
     },
     {
      "@type": "Question",
-     "name": "What does a session cost?",
+     "name": "What does training for a school cost?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "On request, depending on the format, the number of participants and travel. The first sessions are delivered at a reduced pilot rate in exchange for written participant evaluations."
+      "text": "On request, depending on the format, the number of participants and travel. The first sessions are delivered at a reduced pilot rate, in exchange for short written feedback from the team."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which parents is the talk for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Parents of primary-school pupils, from year 1P to year 8P. The examples come from primary-school homework and the pointers for home are given by the children’s age."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you work outside the canton of Vaud?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, across French-speaking Switzerland. The framework I present starts from the recommendations shared by the French-speaking cantons, completed by your canton’s rules."
      }
     }
    ]
@@ -436,106 +549,181 @@
 
 <main id="main" class="doc">
 <p class="crumbs"><a href="/en/">Home</a> / Training</p>
+<p class="print-id"><b>Pablo Correa Prieto</b> · CDIP recognition (primary, years 3H–8H) · master’s in education research (in progress)<br>pabcorpri@gmail.com · pablocorreaprieto.ch/en/training</p>
 <header>
-  <p class="kicker">Professional development · schools in the canton of Vaud and French-speaking Switzerland</p>
-  <h1>AI training for your teaching team</h1>
-  <p class="subtitle">Three formats for school leadership teams and teaching staff, and a talk for parents’ associations. No tool to sell.</p>
+  <p class="kicker">Canton of Vaud and French-speaking Switzerland</p>
+  <h1>Training and talks on generative AI</h1>
+  <p class="subtitle">For teaching teams and for parents’ associations. No tool to sell.</p>
+  <p class="byline"><img src="/pablo-correa-prieto.jpg" width="460" height="460" alt=""><span><b>Pablo Correa Prieto</b>CDIP recognition (primary, years <span class="nw">3H–8H</span>) · master’s in education research (in progress)</span></p>
 </header>
 
-<figure>
-  <img src="/pablo-correa-prieto-formations-titre-en.jpg" width="1800" height="945" fetchpriority="high" alt="AI training for your team — professional development for schools in the canton of Vaud, by Pablo Correa Prieto">
-  <figcaption>Professional development on generative AI for schools in the canton of Vaud.<br><small>© Pablo Correa Prieto, 2026 — <a href="/en/figure-reuse">CC BY 4.0</a></small></figcaption>
-</figure>
+<nav class="doors" aria-label="Choose by audience">
+  <a href="#schools"><span class="who">Schools</span><b>Train a teaching team</b><span class="d">Three formats, from a 90-minute talk to a term-long course.</span><span class="go">See the three formats</span></a>
+  <a href="#parents"><span class="who">Parents’ associations</span><b>Host a talk for parents</b><span class="d">“AI and our children: what the school says”, in 75 to 90&nbsp;minutes.</span><span class="go">See the talk</span></a>
+</nav>
 
-<section class="sec">
-  <h2>The situation</h2>
+<ul class="keys">
+  <li><b>No tool to sell</b>No licence, no partnership with a vendor.</li>
+  <li><b>No student data</b>Demonstrations use fictional examples.</li>
+  <li><b>The official framework first</b>The 2025 recommendations of the French-speaking cantons and your canton’s rules.</li>
+  <li><b>Three languages</b>In French, Spanish or English.</li>
+</ul>
+
+<section class="sec aud" id="schools" aria-labelledby="h-schools">
+  <p class="kicker">For schools</p>
+  <h2 id="h-schools">Three formats for a teaching team</h2>
   <p class="lead">Generative AI is already in your classrooms. The Swiss recommendations exist, but between the official texts and daily practice your teachers are left alone with concrete questions. What can I ask of my students? What still measures learning? What am I allowed to do with their data?</p>
-  <p>I do education research on AI in schools. I have no tool to sell. I help your team decide what it does about AI, within the real institutional framework and with tasks that come from real classrooms.</p>
-</section>
+  <p>I do education research on AI in schools. I help your team decide what it does about AI, within the real institutional framework and on tasks from the curriculum of French-speaking Switzerland (the PER).</p>
 
-<section class="sec">
-  <h2>Three formats</h2>
+  <ol class="glance">
+    <li><a href="#format-a"><span class="n">90&nbsp;min</span><b>Talk and workshop</b><span class="d">A shared basis and three uses to try in class.</span></a></li>
+    <li><a href="#format-b"><span class="n">Half day</span><b>Hands-on workshop</b><span class="d">One reworked sequence or assessment per teacher.</span></a></li>
+    <li><a href="#format-c"><span class="n">3&nbsp;sessions</span><b>Course</b><span class="d">A draft AI use policy for the school.</span></a></li>
+  </ol>
+  <p>The fee is set by quote. The first sessions are delivered at a reduced pilot rate, in exchange for short written feedback from the team.</p>
 
-  <div class="fmt">
-    <p class="tag">Format A · entry point</p>
+  <div class="fmt" id="format-a">
+    <p class="tag">Format A · talk and workshop</p>
     <h3>AI in the classroom. What the official texts say, what actually works.</h3>
-    <p class="dur">Talk and workshop · 90 minutes · staff meeting or the opening of a professional development day</p>
-    <p>Establish a shared factual basis on what generative AI does and does not do, set out the Swiss institutional framework, and lower the tension between enthusiasts and sceptics.</p>
-    <p class="sub-h">Structure</p>
-    <ul>
-      <li>20 min: capabilities and limits, demonstrated live on real curriculum tasks</li>
-      <li>25 min: the institutional framework (what the official texts permit, require and forbid)</li>
-      <li>25 min: three classroom-ready uses and three things not to do</li>
-      <li>20 min: questions, structured around the most common objections</li>
-    </ul>
-    <p class="sub-h">Your teachers leave with</p>
-    <ul>
-      <li>a one-page summary of the official Swiss texts</li>
-      <li>a do-and-don’t sheet on student data</li>
-      <li>three task templates aligned with the curriculum</li>
-    </ul>
+    <p class="dur">90&nbsp;minutes · staff meeting or the opening of a professional development day</p>
+    <p>The session establishes a shared factual basis on what generative AI does and does not do, sets out the official framework and lowers the tension between enthusiasts and sceptics.</p>
+    <div class="cols">
+      <div>
+        <p class="sub-h">Structure</p>
+        <ul>
+          <li>20&nbsp;min: what AI does well and what it gets wrong, shown live on a curriculum task</li>
+          <li>25&nbsp;min: the official framework, with what the texts permit, require and forbid</li>
+          <li>25&nbsp;min: three classroom-ready uses and three things not to do</li>
+          <li>20&nbsp;min: your questions and the most common objections</li>
+        </ul>
+      </div>
+      <div>
+        <p class="sub-h">Your teachers leave with</p>
+        <ul>
+          <li>a one-page summary of the official Swiss texts</li>
+          <li>a do-and-don’t sheet on student data</li>
+          <li>three task templates aligned with the curriculum</li>
+        </ul>
+      </div>
+    </div>
   </div>
 
-  <div class="fmt">
+  <div class="fmt" id="format-b">
     <p class="tag">Format B · hands-on workshop</p>
-    <h3>Reworking your own assessments</h3>
-    <p class="dur">Half day · 3 to 3.5 hours · groups by cycle</p>
-    <p>Each teacher brings their own material. The aim is that they leave with one of their lesson sequences or assessments reworked for a context where students have access to AI, and that they have handled a tool themselves within a compliant setting.</p>
-    <p class="sub-h">Structure</p>
-    <ul>
-      <li>short input, a condensed version of format A</li>
-      <li>guided hands-on work on a real sequence the teacher brings</li>
-      <li>redesigning an assessment: what still measures learning when students have access to AI?</li>
-      <li>peer critique and individual commitments</li>
-    </ul>
-    <p class="sub-h">Your teachers leave with</p>
-    <ul>
-      <li>one reworked task per participant</li>
-      <li>an assessment redesign checklist</li>
-      <li>a bank of prompt patterns aligned with the curriculum</li>
-      <li>a follow-up email after four weeks</li>
-    </ul>
+    <h3>Prepare, differentiate, assess</h3>
+    <p class="dur">Half day · 3 to 3.5&nbsp;hours · groups by cycle</p>
+    <p>Each teacher brings a lesson sequence or an assessment. They leave with that material reworked, having used a tool themselves within a compliant setting.</p>
+    <div class="cols">
+      <div>
+        <p class="sub-h">Structure</p>
+        <ul>
+          <li>30&nbsp;min: what AI does well and what it gets wrong, with two live demonstrations and an error hunt</li>
+          <li>20&nbsp;min: the framework, with the recommendations of the French-speaking cantons and your canton’s rules</li>
+          <li>60&nbsp;min: first workshop, preparing and differentiating, on your own sequence or on a sheet from the workbook</li>
+          <li>50&nbsp;min: second workshop, designing an assessment with no student work in the tool</li>
+          <li>35&nbsp;min: sharing, with peer critique and a commitment for four weeks</li>
+        </ul>
+      </div>
+      <div>
+        <p class="sub-h">Your teachers leave with</p>
+        <ul>
+          <li>their reworked sequence or assessment</li>
+          <li>the workshop workbook</li>
+          <li>a sheet to keep, with a six-question checklist and six model requests aligned with the curriculum</li>
+          <li>a short follow-up questionnaire by email, four weeks later</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">The workbook is in French and ready for cycles 1 and 2 (primary). At secondary level, the workshop starts from the material teachers bring.</p>
   </div>
 
-  <div class="fmt premium">
+  <div class="fmt premium" id="format-c">
     <p class="tag">Format C · course</p>
     <h3>Through to an AI use policy for your school</h3>
-    <p class="dur">Three 90-minute sessions across one term, 4 h 30 in all · classroom micro-experiments in between</p>
-    <p>The literature on professional development is consistent on this point: one-off sessions rarely change practice, while sustained formats anchored in practice do. This is the format that produces a lasting artefact for the school.</p>
-    <p class="sub-h">Structure</p>
-    <ul>
-      <li>session 1: shared basis and a first classroom experiment assigned</li>
-      <li>session 2: debrief of what happened in the classrooms, going deeper on assessment and differentiation</li>
-      <li>session 3: consolidation and drafting of an AI use policy</li>
-    </ul>
-    <p class="sub-h">Your school leaves with</p>
-    <ul>
-      <li>a draft AI use policy</li>
-      <li>a log of the experiments run in classrooms</li>
-      <li>a resource bank</li>
-    </ul>
+    <p class="dur">Three 90-minute sessions across one term, 4&nbsp;h&nbsp;30 in all · classroom experiments in between</p>
+    <p>The literature on professional development is consistent on this point. One-off sessions rarely change practice, while sustained formats anchored in practice do. This is the format that leaves the school with a lasting document.</p>
+    <div class="cols">
+      <div>
+        <p class="sub-h">Structure</p>
+        <ul>
+          <li>session 1: shared basis and a first experiment to run in class</li>
+          <li>session 2: a look back at what happened in the classrooms, then going deeper on assessment and differentiation</li>
+          <li>session 3: consolidation and drafting of an AI use policy</li>
+        </ul>
+      </div>
+      <div>
+        <p class="sub-h">Your school leaves with</p>
+        <ul>
+          <li>a draft AI use policy</li>
+          <li>a log of the experiments run in classrooms</li>
+          <li>a resource bank</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="mailto:pabcorpri@gmail.com?subject=AI%20training%20for%20our%20school&amp;body=Hello%2C%0A%0ASchool%3A%20%0AFormat%20we%20are%20interested%20in%3A%20%0APeriod%20we%20have%20in%20mind%3A%20%0ANumber%20of%20participants%3A%20%0A%0A">Email me about training</a>
+    <button class="btn ghost" type="button" data-print="schools">Print this outline</button>
   </div>
 </section>
 
-<section class="sec" id="parents">
-  <h2>For parents’ associations</h2>
+<section class="sec aud solo" id="parents" aria-labelledby="h-parents">
+  <p class="kicker">For parents’ associations</p>
+  <h2 id="h-parents">A talk for parents</h2>
 
   <div class="fmt">
     <p class="tag">Talk · parents</p>
     <h3>AI and our children: what the school says</h3>
-    <p class="dur">Talk for parents · 75 to 90 minutes · parents’ associations (APE) and school councils</p>
-    <p>I show what AI tools really do with real homework, and what Vaud schools allow. No tool to sell.</p>
-    <p class="sub-h">Depending on your programme</p>
-    <ul>
-      <li>part of it can run as a workshop, where parents try a tool on a piece of homework themselves</li>
-      <li>part of it can cover AI-faked images (deepfakes) and what parents can do about them</li>
-    </ul>
-    <p class="sub-h">Parents leave with</p>
-    <ul>
-      <li>a one-page sheet for talking about it at home</li>
-    </ul>
-    <p>Available on Wednesday afternoons or Saturdays, from January 2027. Pilot rate of CHF 350 for the first associations. <a href="mailto:pabcorpri@gmail.com?subject=Talk%20for%20parents">Email me about a talk</a></p>
+    <p class="dur">75 to 90&nbsp;minutes · parents’ associations (APE), school councils and committees · parents of pupils in years 1P to 8P</p>
+    <p>Many children already come across artificial intelligence, for a piece of homework or when they stumble on a faked image. Parents have very concrete questions. What does a tool like ChatGPT really do with a homework task from year 6P? What does the school allow? How do you talk about it at home without making a drama of it?</p>
+    <p>The talk answers them with demonstrations on primary-school homework and the official framework, with neither alarm nor naive enthusiasm.</p>
+    <p class="sub-h">Programme</p>
+    <ol class="prog">
+      <li><span><b>What AI really does</b> <span class="min">· 25&nbsp;minutes</span><span class="t">Live demonstrations on primary-school homework, with invented examples. What the tool gets right, what it gets wrong, and what a child does not learn when the tool does the work for them.</span></span></li>
+      <li><span><b>What the school says</b> <span class="min">· 20&nbsp;minutes</span><span class="t">The recommendations on generative AI adopted in 2025 by the French-speaking cantons, and what they mean for schoolwork and for pupils’ data.</span></span></li>
+      <li><span><b>At home</b> <span class="min">· 20&nbsp;minutes</span><span class="t">Pointers by age, questions to ask your child and the signs that call for a reaction.</span></span></li>
+      <li><span><b>Parents’ questions</b> <span class="min">· 15 to 25&nbsp;minutes</span></span></li>
+    </ol>
+    <div class="cols">
+      <div>
+        <p class="sub-h">Parents leave with</p>
+        <ul>
+          <li>a one-page sheet, with the pointers by age and a few sentences to start the conversation at home</li>
+        </ul>
+      </div>
+      <div>
+        <p class="sub-h">Depending on your programme</p>
+        <ul>
+          <li>a workshop version, where parents try a tool on a piece of homework themselves</li>
+          <li>a part on faked images (deepfakes) and bullying</li>
+          <li>an online version</li>
+        </ul>
+      </div>
+    </div>
+    <dl class="cond">
+      <dt>Fee</dt>
+      <dd>Pilot rate of CHF&nbsp;350 for the first associations, parents’ sheet included. In return, parents fill in a short five-question questionnaire at the end.</dd>
+      <dt>Room</dt>
+      <dd>A room with a projector and an internet connection.</dd>
+      <dt>Dates</dt>
+      <dd>Wednesday afternoons or Saturdays, from January 2027.</dd>
+    </dl>
+    <div class="actions">
+      <a class="btn" href="mailto:pabcorpri@gmail.com?subject=Talk%20for%20parents&amp;body=Hello%2C%0A%0AAssociation%3A%20%0ATown%3A%20%0APeriod%20we%20have%20in%20mind%3A%20%0A%0A">Email me about a talk</a>
+      <button class="btn ghost" type="button" data-print="parents">Print this outline</button>
+    </div>
   </div>
+</section>
+
+<section class="sec" aria-labelledby="h-steps">
+  <h2 id="h-steps">How it works</h2>
+  <ol class="steps">
+    <li><b>You write to me</b>Tell me who you are, the format you are interested in and the period you have in mind.</li>
+    <li><b>I send you the outline</b>A document to pass round your team or your committee, with the fee or a quote.</li>
+    <li><b>We set the date</b>I need a room with a projector and an internet connection, and the number of participants about a week before.</li>
+    <li><b>The session takes place</b>Materials are included and the invoice follows the session.</li>
+  </ol>
 </section>
 
 <section class="sec">
@@ -561,14 +749,16 @@
   <dl class="faq">
     <dt>HEP Vaud already runs AI training. Why bring in someone else?</dt>
     <dd>I work from the same official Swiss framework. What I add is a session built for your school, on the date of your professional development day, using material from your own cycles. This complements the cantonal provision rather than replacing it.</dd>
-    <dt>What about our students’ data?</dt>
-    <dd>It is the first point covered in every format. The baseline rule is that no personal student data goes into a consumer tool. I work only with anonymised or fictional examples and I provide a written do-and-don’t sheet.</dd>
     <dt>Our teachers are deeply divided about AI. Is that a problem?</dt>
-    <dd>No, and the research documents it. The format is designed for divided teams: nobody is converted, the session establishes facts, a framework and professional choices.</dd>
+    <dd>No, and the research documents it. The format is designed for divided teams. Nobody is converted, the session establishes facts, a framework and professional choices.</dd>
     <dt>Which tool do you recommend?</dt>
     <dd>None in particular. I have no commercial relationship with any vendor and no licence to sell. I cover categories of use and the criteria for choosing within cantonal rules.</dd>
-    <dt>What does a session cost?</dt>
-    <dd>On request, depending on the format, the number of participants and travel. The first sessions are delivered at a reduced pilot rate in exchange for written participant evaluations.</dd>
+    <dt>What does training for a school cost?</dt>
+    <dd>On request, depending on the format, the number of participants and travel. The first sessions are delivered at a reduced pilot rate, in exchange for short written feedback from the team.</dd>
+    <dt>Which parents is the talk for?</dt>
+    <dd>Parents of primary-school pupils, from year 1P to year 8P. The examples come from primary-school homework and the pointers for home are given by the children’s age.</dd>
+    <dt>Do you work outside the canton of Vaud?</dt>
+    <dd>Yes, across French-speaking Switzerland. The framework I present starts from the recommendations shared by the French-speaking cantons, completed by your canton’s rules.</dd>
   </dl>
 </section>
 
@@ -586,42 +776,65 @@
   </ul>
 </section>
 
-<section class="cta" aria-labelledby="h-contact">
+<section class="cta" id="contact" aria-labelledby="h-contact">
   <h2 id="h-contact">Arranging a session</h2>
-  <p>Write to me with your school, the format you are interested in and the date you have in mind (a professional development day, a staff meeting or a full term). I reply with a detailed outline and a quote.</p>
-  <p>I am also happy to simply send you the outline of the three formats, with no commitment.</p>
+  <p>Write to me with your school or association, the format you are interested in and the period you have in mind. I reply with an outline and, for a school, a quote.</p>
+  <p>I am also happy to simply send you the outline of the three formats or of the talk for parents, with no commitment.</p>
   <dl>
     <dt>Email</dt>
-    <dd><a href="mailto:pabcorpri@gmail.com?subject=AI%20training%20for%20our%20school">pabcorpri@gmail.com</a></dd>
+    <dd><a href="mailto:pabcorpri@gmail.com?subject=AI%20training%20or%20talk">pabcorpri@gmail.com</a></dd>
     <dt>Area</dt>
     <dd>Canton of Vaud and French-speaking Switzerland</dd>
     <dt>Audience</dt>
-    <dd>School leadership teams, teaching staff, private schools, parent associations</dd>
+    <dd>School leadership teams, teaching staff, private schools, parents’ associations</dd>
     <dt>Languages</dt>
     <dd>French, Spanish, English</dd>
   </dl>
 </section>
 
 <section class="sec" aria-labelledby="h-poster">
-  <h2 id="h-poster">A poster to share</h2>
-  <p>To present the training to your staff, you can download this poster and share it.</p>
-  <figure class="poster">
-    <img src="/pablo-correa-prieto-formations-affiche-en.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="Poster for the AI training for teachers, with a photo of Pablo Correa Prieto, the three themes of the training and the contact address">
-    <figcaption><a href="/pablo-correa-prieto-formations-affiche-en.jpg" download>Download the poster (JPG, 1080 × 1350 px)</a></figcaption>
-  </figure>
+  <h2 id="h-poster">To share</h2>
+  <p>To announce a session or present the training to your staff, you can use this image and this poster.</p>
+  <div class="share">
+    <figure>
+      <img src="/pablo-correa-prieto-formations-titre-en.jpg" width="1800" height="945" loading="lazy" decoding="async" alt="Training and talks on generative AI, for schools and parents’ associations, by Pablo Correa Prieto">
+      <figcaption>Training and talks on generative AI.<br><small>© Pablo Correa Prieto, 2026 — <a href="/en/figure-reuse">CC BY 4.0</a></small></figcaption>
+    </figure>
+    <figure class="poster">
+      <img src="/pablo-correa-prieto-formations-affiche-en.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="Poster for the AI training for teachers, with a photo of Pablo Correa Prieto, the three themes of the training and the contact address">
+      <figcaption><a href="/pablo-correa-prieto-formations-affiche-en.jpg" download>Download the poster (JPG, 1080 × 1350 px)</a></figcaption>
+    </figure>
+  </div>
 </section>
 
-<aside class="about" aria-label="About">
+<aside class="about" id="about" aria-label="About">
   <img class="shot" src="/pablo-correa-prieto.jpg" width="600" height="750" loading="lazy" decoding="async" alt="Pablo Correa Prieto">
   <p class="label">About</p>
-  <p>Pablo Correa Prieto holds CDIP recognition for primary teaching <span class="nw">(years 3H–8H)</span>. He is doing a master’s in education research (UNIR) and works on generative AI in schools: assessment, curriculum alignment and the official Swiss texts.</p>
-  <ul><li><a href="/en/">Profile and CV</a></li><li><a href="/en/research">Research</a></li><li><a href="/en/articles">Articles</a></li><li><a href="/en/publications">Publications</a></li></ul>
+  <p>Pablo Correa Prieto holds CDIP recognition for primary teaching <span class="nw">(years 3H–8H)</span>. He is doing a master’s in education research (UNIR) and works on generative AI in schools, in particular assessment, curriculum alignment and the official Swiss texts. He has written about schools in <i lang="fr">Le Courrier</i> and <i lang="fr">Antithèse</i>.</p>
+  <ul><li><a href="/en/">Profile and CV</a></li><li><a href="/en/research">Research</a></li><li><a href="/en/articles">Articles</a></li><li><a href="/en/publications">Publications</a></li><li><a href="/en/press">Press</a></li></ul>
 </aside>
+<p class="also">Also on this site: <a href="/en/tutoring">private tutoring</a> and <a href="/en/translation">translation and language editing for education research texts</a>.</p>
 </main>
 
 <footer>
   <span>© 2026 Pablo Correa Prieto · <a href="/en/">pablocorreaprieto.ch</a></span>
-  <span>Updated November 2026</span>
+  <span>Updated December 2026</span>
 </footer>
+<script>
+  // "Print this outline": prints only the chosen section.
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-print]');
+    var t = b && document.getElementById(b.getAttribute('data-print'));
+    if (!t) return;
+    document.documentElement.classList.add('print-one');
+    t.classList.add('print-target');
+    window.print();
+  });
+  window.addEventListener('afterprint', function () {
+    document.documentElement.classList.remove('print-one');
+    var t = document.querySelector('.print-target');
+    if (t) t.classList.remove('print-target');
+  });
+</script>
 </body>
 </html>

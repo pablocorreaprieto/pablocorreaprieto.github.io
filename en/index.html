@@ -209,6 +209,8 @@
   .page{max-width:1040px; margin-inline:auto; display:grid; grid-template-columns:290px 1fr; gap:80px; padding-block:48px 64px}
 
   .id{position:sticky; top:calc(env(safe-area-inset-top, 0px) + 40px); align-self:start}
+  /* on a short screen the sidebar is taller than the window: let it scroll with the page */
+  @media (max-height:860px){ .id{position:static} }
   .id h1{font-family:var(--serif); font-weight:500; font-size:2.5rem; line-height:1.1; letter-spacing:-0.01em; margin:0 0 14px; text-wrap:balance}
   .id h1 .wm{display:block; width:min(250px, 100%); height:auto}
   .vh{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
@@ -227,6 +229,8 @@
   .langs{list-style:none; margin:0; padding:0; display:grid; gap:4px}
   .langs li{display:flex; justify-content:space-between; gap:12px}
   .langs .lvl{color:var(--muted); font-size:.875rem; text-align:right}
+  ul.links{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.9375rem}
+  .prof{display:grid; gap:6px; margin-top:18px}
 
   main{display:grid; gap:56px; min-width:0}
   .lede{font-family:var(--serif); font-size:1.375rem; line-height:1.5; margin:0; max-width:40ch; text-wrap:pretty}
@@ -298,7 +302,8 @@
     }
     /* every other link: grow the hit area with padding only, so links inside
        flowing text still wrap normally */
-    a:not(.skip):not(.tb a){ padding-block:4px }
+    a:not(.skip):not(.tb a):not(.doors a){ padding-block:4px }
+    .blk a.inl{ display:inline; min-height:0; line-height:inherit }
     .brand{ display:inline-block; min-height:24px; padding-block:3px }
   }
   @media print{
@@ -310,12 +315,16 @@
     .id h1{font-size:1.9rem; margin-bottom:8px}
     .id h1 .wm{width:180px}
     .avail, .doors{display:none}
-    .blk{display:grid; grid-template-columns:repeat(4, 1fr); gap:6px 18px; margin:12px 0 0; padding:0; border:0; font-size:8.5pt}
+    .blk{display:grid; grid-template-columns:max-content max-content 1fr 1fr; gap:6px 22px; margin:12px 0 0; padding:0; border:0; font-size:8.5pt}
     .blk .langs .lvl{font-size:8pt}
     .blk > div{min-width:0}
-    .blk a{word-break:break-all}
+    .blk a{word-break:normal}
     main{display:block}
-    main > section{margin-top:14px; break-inside:avoid-page}
+    main > section{margin-top:16px}
+    section h2{break-after:avoid; margin-bottom:12px; padding-bottom:8px}
+    .work{break-inside:avoid; padding:12px 14px}
+    .work .title{font-size:1rem}
+    section[aria-labelledby="h-fia"]{display:none}
     .intro{display:grid; grid-template-columns:minmax(0,1fr) 96px; column-gap:20px}
     .lede{font-size:1rem}
     .facts{margin-top:12px}
@@ -326,7 +335,7 @@
     section[aria-labelledby="h-art"] .row{grid-template-columns:90px 1fr; gap:12px}
     a{border:0; color:inherit}
     footer{display:none}
-    .vis-sec{display:none}
+    .vis-sec, .np{display:none}
     nav.site{display:none}
   }
 </style>
@@ -374,34 +383,6 @@
         <a href="https://www.linkedin.com/in/pablocorreaprieto" target="_blank" rel="me noopener">linkedin.com/in/pablocorreaprieto</a>
       </div>
       <div>
-        <span class="label">Google Scholar</span>
-        <a href="https://scholar.google.com/citations?user=N2vtvGcAAAAJ" target="_blank" rel="me noopener">Pablo Correa Prieto</a>
-      </div>
-      <div>
-        <span class="label">ORCID</span>
-        <a href="https://orcid.org/0009-0009-1844-7453" target="_blank" rel="me noopener">0009-0009-1844-7453</a>
-      </div>
-      <div>
-        <span class="label">ResearchGate</span>
-        <a href="https://www.researchgate.net/profile/Pablo-Correa-Prieto" target="_blank" rel="me noopener">Pablo Correa Prieto</a>
-      </div>
-      <div>
-        <span class="label">Academia.edu</span>
-        <a href="https://universidadinternacionaldelarioja.academia.edu/PabloCorreaPrieto" target="_blank" rel="me noopener">Pablo Correa Prieto</a>
-      </div>
-      <div>
-        <span class="label">GitHub</span>
-        <a href="https://github.com/pablocorreaprieto" target="_blank" rel="me noopener">pablocorreaprieto</a>
-      </div>
-      <div>
-        <span class="label">OSF</span>
-        <a href="https://osf.io/skvn4" target="_blank" rel="me noopener">osf.io/skvn4</a>
-      </div>
-      <div>
-        <span class="label">Wikidata</span>
-        <a href="https://www.wikidata.org/wiki/Q141533563" target="_blank" rel="me noopener">Q141533563</a>
-      </div>
-      <div>
         <span class="label">Languages</span>
         <ul class="langs">
           <li>French<span class="lvl">bilingual</span></li>
@@ -411,15 +392,7 @@
       </div>
       <div>
         <span class="label">Documents</span>
-        <span>CV, diplomas and CDIP recognition on request.</span>
-      </div>
-      <div>
-        <span class="label">Press</span>
-        <span><a href="/en/press">Bio and photo for the media</a></span>
-      </div>
-      <div>
-        <span class="label">Guide</span>
-        <span><a href="https://profromandie.ch/en/" target="_blank" rel="noopener">Prof Romandie, teaching in French-speaking Switzerland with a foreign diploma</a></span>
+        <span>CV, diplomas and CDIP recognition <a class="inl" href="mailto:pabcorpri@gmail.com?subject=Application%20documents">on request</a>.</span>
       </div>
     </div>
   </aside>
@@ -428,7 +401,7 @@
     <div class="intro">
       <img class="portrait" src="/pablo-correa-prieto.jpg" width="600" height="750" alt="Pablo Correa Prieto" fetchpriority="high">
       <p class="lede">
-        CDIP-recognised primary teacher working in Vaud schools from primary to lower secondary. I take over unfamiliar classes at short notice: clear routines from day one, continuity with the class teacher’s programme, and differentiation for each pupil.
+        CDIP-recognised primary teacher, currently teaching a year 4H class full-time as a substitute. Before that, I covered classes from primary to lower secondary in Vaud schools. Clear routines from day one, continuity with the class teacher’s programme, and differentiation for each pupil.
       </p>
       <ul class="facts">
         <li><b>3H–8H</b>CDIP recognition</li>
@@ -451,7 +424,7 @@
             <span class="what">Substitute teacher</span>
             <span class="where">State of Vaud, DGEO (MIREO platform) <span class="loc">· fixed-term</span></span>
             <ul class="pts">
-              <li>Collège de Chernex (EPS Montreux-Est) — 4H substitution (cycle 1) since 26 October 2026, full-time from December: generalist teaching.</li>
+              <li>School in the canton of Vaud — 4H substitution (cycle 1) since 26 October 2026, full-time from December: generalist teaching.</li>
               <li>Établissement de Montreux-Ouest — bridging classes (12RAC) until October 2026: English, humanities and social sciences, visual arts; marks recorded in Neo.</li>
               <li>EPS Le Mont-sur-Lausanne — 7H substitution: delivering the class teacher’s sequences and following pupils across PER subjects.</li>
             </ul>
@@ -563,6 +536,18 @@
         <p class="detail">AI and assessment: AI-generated items evaluated against the PER, primary mathematics.</p>
       </div>
       <p class="detail" style="margin-top:14px"><a href="/en/research">About the research project</a> · <a href="/en/ai-schools-french-speaking-switzerland">What the official Swiss texts require</a></p>
+      <div class="prof">
+        <span class="label">Profiles</span>
+        <ul class="links">
+          <li><a href="https://orcid.org/0009-0009-1844-7453" target="_blank" rel="me noopener">ORCID 0009-0009-1844-7453</a></li>
+          <li><a href="https://scholar.google.com/citations?user=N2vtvGcAAAAJ" target="_blank" rel="me noopener">Google Scholar</a></li>
+          <li><a href="https://www.researchgate.net/profile/Pablo-Correa-Prieto" target="_blank" rel="me noopener">ResearchGate</a></li>
+          <li><a href="https://universidadinternacionaldelarioja.academia.edu/PabloCorreaPrieto" target="_blank" rel="me noopener">Academia.edu</a></li>
+          <li><a href="https://osf.io/skvn4" target="_blank" rel="me noopener">OSF</a></li>
+          <li><a href="https://github.com/pablocorreaprieto" target="_blank" rel="me noopener">GitHub</a></li>
+          <li><a href="https://www.wikidata.org/wiki/Q141533563" target="_blank" rel="me noopener">Wikidata</a></li>
+        </ul>
+      </div>
     </section>
 
 
@@ -678,6 +663,14 @@
         </figure>
       </div>
       <p class="detail" style="margin-top:14px">All the article figures are gathered, with their captions, on the <a href="/en/figures">Figures</a> page.</p>
+    </section>
+
+    <section aria-labelledby="h-more" class="np">
+      <h2 id="h-more">Press and guide</h2>
+      <ul class="links">
+        <li><a href="/en/press">Bio and photo for the media</a></li>
+        <li><a href="https://profromandie.ch/en/" target="_blank" rel="noopener">Prof Romandie, teaching in French-speaking Switzerland with a foreign diploma</a></li>
+      </ul>
     </section>
   </main>
 
